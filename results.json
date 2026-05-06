@@ -1,0 +1,1342 @@
+[
+  {
+    "question_id": "q01",
+    "arm": "grep",
+    "tool_calls": 9,
+    "tokens_from_tools": 332,
+    "total_input_tokens": 10713,
+    "total_output_tokens": 722,
+    "total_tokens": 11435,
+    "wall_time_seconds": 20.742194175720215,
+    "answer": "Based on my search of the memory corpus, here's what I found about the retry configuration for the Stripe webhook handler:\n\n**Retry Configuration:**\n- **Retry Strategy**: Exponential backoff with jitter\n- **Initial Delay**: 2 seconds\n- **Maximum Retries**: 5 retries\n- **Location**: The configuration is located in `payments/webhook_handler.py` at line 45\n\nThis retry configuration was implemented to address rate limiting issues that were occurring during peak hours (5-7pm EST), where the Stripe webhook handler was hitting Stripe's rate limit of 100 requests/second per API key. The previous implementation was retrying failed webhooks immediately with no backoff, which was causing the rate limit issues.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "stripe webhook"
+        },
+        "result_chars": 135
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "stripe retry"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "webhook retry"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "retry configuration"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "webhook handler"
+        },
+        "result_chars": 135
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-03-12_api_rate_limiting.md"
+        },
+        "result_chars": 562
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "exponential backoff"
+        },
+        "result_chars": 238
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "max 5 retries"
+        },
+        "result_chars": 127
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "webhook_handler.py"
+        },
+        "result_chars": 99
+      }
+    ]
+  },
+  {
+    "question_id": "q01",
+    "arm": "embedding",
+    "tool_calls": 3,
+    "tokens_from_tools": 1217,
+    "total_input_tokens": 5218,
+    "total_output_tokens": 402,
+    "total_tokens": 5620,
+    "wall_time_seconds": 9.723647832870483,
+    "answer": "Based on the information found in the memory corpus, here is the retry configuration for the Stripe webhook handler:\n\n**Retry Configuration:**\n- **Strategy**: Exponential backoff with jitter\n- **Initial delay**: 2 seconds\n- **Maximum retries**: 5 attempts\n- **Location**: The configuration is located in `payments/webhook_handler.py` at line 45\n\nThis configuration was implemented to resolve rate limiting issues that were occurring during peak hours (5-7pm EST), where failed webhooks were previously being retried immediately without any backoff mechanism. The exponential backoff with jitter helps distribute retry attempts over time and prevents overwhelming the Stripe API, which has a rate limit of 100 requests/second per API key.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "Stripe webhook handler retry configuration"
+        },
+        "result_chars": 1659
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "webhook retry exponential backoff jitter 2 seconds 5 retries"
+        },
+        "result_chars": 1558
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "payments webhook_handler.py line 45 configuration"
+        },
+        "result_chars": 1659
+      }
+    ]
+  },
+  {
+    "question_id": "q02",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 430,
+    "total_input_tokens": 5556,
+    "total_output_tokens": 433,
+    "total_tokens": 5989,
+    "wall_time_seconds": 18.018057107925415,
+    "answer": "Based on the information found in the memory corpus, here are the TTLs for tokens in the auth service:\n\n**Token TTLs:**\n- **Access token**: 15 minutes\n- **Refresh token**: 7 days\n\nAdditional details:\n- There's a rotation grace period of 30 seconds that allows concurrent requests during token rotation\n- Refresh tokens are stored in Redis with TTL matching the token expiry\n- The auth service implements token rotation for refresh tokens - when a refresh token is used, the old one is invalidated and a new one is issued to prevent replay attacks",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "TTL"
+        },
+        "result_chars": 722
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-03-18_auth_token_rotation.md"
+        },
+        "result_chars": 638
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "access token"
+        },
+        "result_chars": 63
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "refresh token"
+        },
+        "result_chars": 304
+      }
+    ]
+  },
+  {
+    "question_id": "q02",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 1097,
+    "total_input_tokens": 2379,
+    "total_output_tokens": 225,
+    "total_tokens": 2604,
+    "wall_time_seconds": 6.378242015838623,
+    "answer": "Based on the search results, I found the TTL information for the auth service tokens:\n\n**Token TTLs in the auth service:**\n- **Access token: 15 minutes**\n- **Refresh token: 7 days**\n- **Rotation grace period: 30 seconds** (allows concurrent requests during rotation)\n\nThis information comes from the auth token rotation implementation completed on 2025-03-18. The refresh tokens are stored in Redis with TTL matching the token expiry, and when a refresh token is used, the old one is invalidated and a new one is issued to prevent replay attacks.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "TTL time to live access token refresh token auth service"
+        },
+        "result_chars": 4390
+      }
+    ]
+  },
+  {
+    "question_id": "q03",
+    "arm": "grep",
+    "tool_calls": 3,
+    "tokens_from_tools": 199,
+    "total_input_tokens": 3070,
+    "total_output_tokens": 409,
+    "total_tokens": 3479,
+    "wall_time_seconds": 8.696794748306274,
+    "answer": "Based on the information in the memory corpus, the CI pipeline time improved significantly after optimization:\n\n**Before optimization:** 18 minutes total\n- Docker build: 8 minutes (no layer caching)\n- Tests: 6 minutes (running sequentially) \n- Deploy: 4 minutes\n\n**After optimization:** 6 minutes total\n- Docker build: 2 minutes (with layer caching)\n- Tests: 2.5 minutes (parallelized with pytest-xdist)\n- Deploy: 1.5 minutes (blue-green deploy with pre-warmed containers)\n\n**Total improvement:** The CI pipeline time was reduced from 18 minutes to 6 minutes, which is a **67% reduction** or a **3x speed improvement**. The optimizations were implemented on 2025-03-22 and included Docker layer caching, test parallelization, and improved deployment strategies.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "CI pipeline time"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "pipeline optimization"
+        },
+        "result_chars": 77
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-03-22_ci_pipeline_optimization.md"
+        },
+        "result_chars": 706
+      }
+    ]
+  },
+  {
+    "question_id": "q03",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 861,
+    "total_input_tokens": 2095,
+    "total_output_tokens": 318,
+    "total_tokens": 2413,
+    "wall_time_seconds": 6.872359991073608,
+    "answer": "Based on the search results, I found detailed information about CI pipeline optimization. Here are the improvements:\n\n**CI Pipeline Time Improvement:**\n\nThe CI pipeline time improved dramatically from **18 minutes to 6 minutes** - a **67% reduction** (12 minutes saved).\n\n**Breakdown of optimizations:**\n\n1. **Docker build optimization**: 8 minutes \u2192 2 minutes (6 minutes saved)\n   - Added Docker layer caching using GitHub Actions cache\n\n2. **Test suite optimization**: 6 minutes \u2192 2.5 minutes (3.5 minutes saved)\n   - Parallelized test suites using pytest-xdist with 4 workers\n\n3. **Deployment optimization**: 4 minutes \u2192 1.5 minutes (2.5 minutes saved)\n   - Switched to blue-green deploy with pre-warmed containers\n\n**Total improvement: 18 minutes \u2192 6 minutes (12 minutes saved, 67% faster)**\n\nThe cost remained the same due to using parallel runners, but the significant time savings improved developer productivity and deployment frequency.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "CI pipeline time improvement optimization before after"
+        },
+        "result_chars": 3446
+      }
+    ]
+  },
+  {
+    "question_id": "q04",
+    "arm": "grep",
+    "tool_calls": 3,
+    "tokens_from_tools": 229,
+    "total_input_tokens": 3165,
+    "total_output_tokens": 506,
+    "total_tokens": 3671,
+    "wall_time_seconds": 10.02525281906128,
+    "answer": "Based on the memory corpus, I found the information about the memory leak in the notification service. Here's the root cause:\n\n**Root Cause:** WebSocket connections were being held in a dictionary called `active_connections` but were never properly cleaned up when clients disconnected ungracefully (without sending a close frame).\n\n**Details:**\n- The notification service was experiencing Out-of-Memory (OOM) kills every 6 hours\n- Memory profiling showed linear growth pattern\n- The `active_connections` dictionary was growing to 50,000+ entries at peak\n- Memory usage was reaching 4GB before OOM events occurred\n\n**Solution Implemented:**\n- Added a heartbeat mechanism where the server pings every 30 seconds\n- If no pong response is received within 10 seconds, the connection is cleaned up\n- Added a periodic sweep every 5 minutes to remove stale connections\n- The fix was implemented in `notifications/ws_manager.py`\n\n**Results:**\n- The `active_connections` dictionary now maintains ~2,000 entries at peak\n- Memory usage stabilized at 512MB (down from 4GB)\n- The fix was deployed to the production Kubernetes pod with a 2GB memory limit",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "memory leak notification service"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "memory leak"
+        },
+        "result_chars": 89
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-03-25_memory_leak_investigation.md"
+        },
+        "result_chars": 812
+      }
+    ]
+  },
+  {
+    "question_id": "q04",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 1074,
+    "total_input_tokens": 2373,
+    "total_output_tokens": 398,
+    "total_tokens": 2771,
+    "wall_time_seconds": 9.682898044586182,
+    "answer": "Based on the search results, I found the root cause of the memory leak in the notification service. Here's what happened:\n\n**Root Cause**: WebSocket connections were being held in a dictionary called `active_connections` but never cleaned up when clients disconnected ungracefully (without sending a proper close frame).\n\n**Details**:\n- The notification service was experiencing out-of-memory (OOM) kills every 6 hours\n- Memory profiling showed linear growth\n- The `active_connections` dictionary grew to over 50,000 entries (compared to the normal ~2,000 at peak)\n- Memory usage was reaching 4GB before OOM events\n\n**Fix Applied**:\n1. Added a heartbeat mechanism where the server pings every 30 seconds\n2. If no pong response is received within 10 seconds, the connection is cleaned up\n3. Added a periodic sweep every 5 minutes to remove stale connections\n4. The fix was implemented in `notifications/ws_manager.py`\n\n**Results**:\n- Memory usage stabilized at 512MB (down from 4GB)\n- The `active_connections` dictionary now maintains a reasonable size of ~2,000 entries at peak\n- The service was deployed to the Kubernetes pod `notification-service-prod` with a 2GB memory limit\n\nThis investigation was documented on March 25, 2025, and the fix successfully resolved the memory leak issue.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "memory leak notification service root cause"
+        },
+        "result_chars": 4299
+      }
+    ]
+  },
+  {
+    "question_id": "q05",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 261,
+    "total_input_tokens": 4390,
+    "total_output_tokens": 554,
+    "total_tokens": 4944,
+    "wall_time_seconds": 12.132092952728271,
+    "answer": "Based on the information found in the memory corpus, here's the sharding strategy chosen for the orders table:\n\n**Sharding Strategy:** Hash-based sharding using `customer_id` as the shard key, with 16 shards.\n\n**Why this strategy was chosen:**\n1. **Query pattern alignment**: Most queries are scoped to a single customer, making `customer_id` an optimal shard key\n2. **Performance issue**: The orders table had reached 500M rows with degrading query performance despite having indexes\n3. **Acceptable trade-offs**: Cross-customer reports would require scatter-gather queries, but this was deemed acceptable for analytics workloads\n\n**Implementation approach:**\n- Phase 1: Logical sharding using Citus extension (no application changes needed)\n- Phase 2: Physical sharding if needed for further growth\n- Using `django-multitenant` library for tenant-scoped queries\n- Timeline: Phase 1 completion by end of Q2 2025\n\nThe decision was made to start with logical sharding on the same hardware (single RDS Postgres r6g.2xlarge) before potentially moving to physical sharding if growth demands it.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "orders table sharding"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "sharding strategy"
+        },
+        "result_chars": 61
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-20_database_sharding.md"
+        },
+        "result_chars": 860
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "orders table"
+        },
+        "result_chars": 111
+      }
+    ]
+  },
+  {
+    "question_id": "q05",
+    "arm": "embedding",
+    "tool_calls": 2,
+    "tokens_from_tools": 2186,
+    "total_input_tokens": 5567,
+    "total_output_tokens": 537,
+    "total_tokens": 6104,
+    "wall_time_seconds": 15.053839683532715,
+    "answer": "Based on the search results, here is the sharding strategy that was chosen for the orders table and the reasoning behind it:\n\n## Sharding Strategy for Orders Table\n\n**Strategy Chosen:** Hash-based sharding using `customer_id` as the shard key, with 16 shards.\n\n**Why This Strategy Was Selected:**\n\n1. **Query Pattern Optimization:** Most queries are scoped to a single customer, making `customer_id` an ideal shard key since it ensures that customer-specific queries can be served from a single shard.\n\n2. **Performance Issues:** The orders table had grown to 500 million rows, and query performance was degrading despite having indexes in place.\n\n3. **Storage Constraints:** The current setup (single RDS Postgres r6g.2xlarge with 500GB storage) was 85% utilized, indicating immediate scaling needs.\n\n**Trade-offs Accepted:**\n\n- Cross-customer reports now require scatter-gather queries across all shards, but this was deemed acceptable since these are primarily used for analytics rather than real-time user-facing operations.\n\n**Implementation Approach:**\n\n- **Phase 1:** Logical sharding using the Citus extension (no application changes required)\n- **Phase 2:** Physical sharding if the single-node Citus setup cannot handle continued growth\n- **Timeline:** Phase 1 completion targeted for end of Q2 2025\n- **Library:** Using `django-multitenant` for tenant-scoped queries\n\nThis strategy balances performance optimization for the most common use case (customer-specific queries) while accepting the complexity of cross-customer analytics as a reasonable trade-off.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "orders table sharding strategy"
+        },
+        "result_chars": 4293
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "customer_id hash-based sharding orders table performance"
+        },
+        "result_chars": 4453
+      }
+    ]
+  },
+  {
+    "question_id": "q06",
+    "arm": "grep",
+    "tool_calls": 3,
+    "tokens_from_tools": 56,
+    "total_input_tokens": 3000,
+    "total_output_tokens": 255,
+    "total_tokens": 3255,
+    "wall_time_seconds": 7.987040996551514,
+    "answer": "Based on the information found in the memory corpus, here are the current AWS costs and savings target:\n\n**Current Monthly AWS Bill:** $47,000\n\n**Savings Target:** 20% reduction, which equals $9,400/month in savings\n\nThis information appears to be from a cost optimization document dated April 26, 2025.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "AWS bill"
+        },
+        "result_chars": 107
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "monthly AWS"
+        },
+        "result_chars": 107
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "savings target"
+        },
+        "result_chars": 17
+      }
+    ]
+  },
+  {
+    "question_id": "q06",
+    "arm": "embedding",
+    "tool_calls": 2,
+    "tokens_from_tools": 1565,
+    "total_input_tokens": 4718,
+    "total_output_tokens": 334,
+    "total_tokens": 5052,
+    "wall_time_seconds": 10.642488718032837,
+    "answer": "Based on the information from your memory corpus, here are the details about your AWS costs:\n\n**Current Monthly AWS Bill:** $47,000\n\n**Savings Target:** 20% reduction, which equals **$9,400/month in savings**\n\n**Progress on Cost Optimization:**\n- **Already implemented:** $3,390/month in savings from:\n  - RDS downsizing (dev databases): $3,150/month\n  - Cleaning up unused EBS volumes: $240/month\n\n- **Scheduled/In Progress:** EC2 instance scheduling for staging (needs Lambda implementation): $1,800/month\n\n- **Total identified quick wins:** $6,025/month\n- **Remaining gap to target:** $3,375/month (to be addressed through reserved instances for production RDS)\n\nThe optimization efforts are being tracked in a Google Drive spreadsheet called \"AWS Cost Optimization 2025\".",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "AWS bill monthly cost current"
+        },
+        "result_chars": 3567
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "AWS savings target 20% cost optimization"
+        },
+        "result_chars": 2696
+      }
+    ]
+  },
+  {
+    "question_id": "q07",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 295,
+    "total_input_tokens": 4319,
+    "total_output_tokens": 330,
+    "total_tokens": 4649,
+    "wall_time_seconds": 8.593466997146606,
+    "answer": "Based on the information in the memory corpus, the SLO for payment processing availability is **99.99%**, which allows for 4.3 minutes of downtime per month.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "SLO payment processing availability"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "SLO"
+        },
+        "result_chars": 185
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "payment processing"
+        },
+        "result_chars": 95
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-28_monitoring_setup.md"
+        },
+        "result_chars": 891
+      }
+    ]
+  },
+  {
+    "question_id": "q07",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 1132,
+    "total_input_tokens": 2467,
+    "total_output_tokens": 215,
+    "total_tokens": 2682,
+    "wall_time_seconds": 6.236341953277588,
+    "answer": "Based on the search results, I found the SLO for payment processing availability in the monitoring setup documentation:\n\n**Payment processing availability SLO: 99.99%**\n\nThis translates to allowing only 4.3 minutes of downtime per month. This is a very strict availability requirement, which makes sense for a critical financial operation like payment processing.\n\nFor context, the documentation also shows that the general API availability SLO is set to 99.9% (allowing 43 minutes of downtime per month), so payment processing has a 10x stricter availability requirement than general API operations.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "SLO payment processing availability service level objective"
+        },
+        "result_chars": 4529
+      }
+    ]
+  },
+  {
+    "question_id": "q08",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 983,
+    "total_input_tokens": 6231,
+    "total_output_tokens": 547,
+    "total_tokens": 6778,
+    "wall_time_seconds": 13.827217817306519,
+    "answer": "Based on the information found in the corpus, the team is migrating from SendGrid to AWS SES primarily for **cost reasons**. Here are the key details:\n\n**Cost Savings:**\n- Current SendGrid bill: $3,200/month for 2 million emails\n- Estimated SES cost: $200/month for the same volume\n- This represents a potential savings of $3,000/month (about 94% cost reduction)\n\n**Migration Approach:**\nThe team is taking a careful, phased approach to ensure email deliverability isn't compromised:\n1. They've already set up SES infrastructure (domain verification, production access)\n2. They're implementing a \"shadow-send\" strategy - sending via both services simultaneously for 2 weeks to compare deliverability rates\n3. Only after confirming similar performance will they fully cut over to SES\n\n**Key Concern:**\nThe team is closely monitoring the deliverability rate, which is currently 98.2% on SendGrid, to ensure the migration doesn't negatively impact email delivery performance.\n\nThe migration also involves moving from SendGrid's dynamic templates to SES templates stored in S3 and setting up proper bounce/complaint handling through AWS services.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "SendGrid SES migration"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "SendGrid"
+        },
+        "result_chars": 555
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "SES"
+        },
+        "result_chars": 2446
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-30_email_service_migration.md"
+        },
+        "result_chars": 922
+      }
+    ]
+  },
+  {
+    "question_id": "q08",
+    "arm": "embedding",
+    "tool_calls": 2,
+    "tokens_from_tools": 1115,
+    "total_input_tokens": 3771,
+    "total_output_tokens": 444,
+    "total_tokens": 4215,
+    "wall_time_seconds": 10.665343999862671,
+    "answer": "Based on the information found in the memory corpus, the team is migrating from SendGrid to AWS SES primarily for **cost reasons**. Here are the key details:\n\n## Cost Comparison\n- **SendGrid**: $3,200/month for 2 million emails\n- **AWS SES**: Estimated $200/month for the same 2 million email volume\n\nThis represents a **94% cost reduction** (from $3,200 to $200 per month), which is a significant savings of $3,000 per month or $36,000 annually.\n\n## Migration Approach\nThe team is taking a careful, phased approach to ensure they don't compromise email deliverability:\n\n1. They're implementing a \"shadow-send\" strategy where they'll send via both services simultaneously for 2 weeks to compare deliverability rates\n2. They're closely monitoring the key metric of deliverability rate (currently 98.2% on SendGrid)\n3. They're setting up proper infrastructure including bounce/complaint handling via SES \u2192 SNS \u2192 Lambda\n\nThe migration also involves moving from SendGrid's dynamic templates to SES templates stored in S3, using Jinja2 format for template files.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "SendGrid to SES migration reasons why"
+        },
+        "result_chars": 2441
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "SendGrid SES cost comparison email service"
+        },
+        "result_chars": 2023
+      }
+    ]
+  },
+  {
+    "question_id": "q09",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 375,
+    "total_input_tokens": 4389,
+    "total_output_tokens": 549,
+    "total_tokens": 4938,
+    "wall_time_seconds": 11.931350946426392,
+    "answer": "Based on the information found in the memory corpus, here are the canary promotion criteria for the blue-green deployment:\n\n## Canary Promotion Criteria (Auto-promotion)\n\nThe canary phase will automatically promote to full deployment (100% traffic) if all of the following criteria are met:\n\n1. **Error Rate**: < 0.5% (compared to the blue baseline environment)\n2. **Latency**: P99 latency must be < 2x the blue baseline\n3. **Resource Stability**: No OOM (Out of Memory) kills\n\n## Implementation Details\n\n- **Canary Traffic**: 5% of traffic is shifted to the green environment for 10 minutes\n- **Rollback Time**: < 5 seconds (achieved by updating traffic weights)\n- **Traffic Management**: Uses Istio VirtualService for traffic splitting\n- **Automation**: Flagger (Kubernetes operator) manages the canary lifecycle automatically\n- **Configuration**: Each service has its own `k8s/flagger/canary.yaml` configuration file\n\nIf any of these criteria are not met during the 10-minute canary phase, the system will perform an instant rollback by shifting traffic back to the blue environment.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "canary promotion criteria"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "blue-green deployment"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "canary"
+        },
+        "result_chars": 524
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-05-02_deployment_strategy.md"
+        },
+        "result_chars": 944
+      }
+    ]
+  },
+  {
+    "question_id": "q09",
+    "arm": "embedding",
+    "tool_calls": 2,
+    "tokens_from_tools": 1326,
+    "total_input_tokens": 3748,
+    "total_output_tokens": 488,
+    "total_tokens": 4236,
+    "wall_time_seconds": 10.529310941696167,
+    "answer": "Based on my search of the memory corpus, I found the canary promotion criteria for the blue-green deployment. Here are the specific criteria used for auto-promotion:\n\n## Canary Promotion Criteria for Blue-Green Deployment\n\nThe canary promotion criteria are designed to automatically promote a new version from canary (5% traffic) to full production (100% traffic) if all health metrics pass during the 10-minute canary phase:\n\n1. **Error Rate**: Must be less than 0.5% compared to the blue baseline\n2. **P99 Latency**: Must be less than 2x the blue baseline \n3. **Memory Stability**: No OOM (Out of Memory) kills during the canary period\n\n## Implementation Details\n\n- **Traffic Split**: 5% of traffic is routed to the green (new) environment for 10 minutes during canary testing\n- **Monitoring Window**: 10 minutes of observation\n- **Rollback Time**: Less than 5 seconds if criteria are not met (by updating traffic weights)\n- **Automation**: Flagger (Kubernetes operator) manages the canary lifecycle automatically\n- **Configuration**: Stored in `k8s/flagger/canary.yaml` per service\n- **Traffic Management**: Uses Istio VirtualService for traffic splitting\n\nIf any of these criteria fail during the canary phase, the system performs an instant rollback to the blue environment by shifting traffic weights back to 0% for the green environment.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "canary promotion criteria blue-green deployment"
+        },
+        "result_chars": 1753
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "canary criteria auto-promotion error rate latency OOM kills"
+        },
+        "result_chars": 3554
+      }
+    ]
+  },
+  {
+    "question_id": "q10",
+    "arm": "grep",
+    "tool_calls": 7,
+    "tokens_from_tools": 330,
+    "total_input_tokens": 7396,
+    "total_output_tokens": 578,
+    "total_tokens": 7974,
+    "wall_time_seconds": 13.536384105682373,
+    "answer": "Based on the information found in the corpus, I can provide you with the performance improvement metrics for the ML recommendation model compared to popularity-based ranking.\n\nAccording to the A/B test results from the ML model serving architecture documentation, the ML recommendation model showed significant performance improvements over popularity-based ranking:\n\n- **+12% click-through rate improvement**\n- **+8% conversion rate improvement**\n\nThe test was conducted over 2 weeks with a 50/50 split between users receiving ML recommendations versus those getting popularity-based rankings. The popularity-based ranking serves as the fallback system when the ML model service is unavailable, using precomputed hourly rankings stored in Redis.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "ML recommendation model performance"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "recommendation model"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "popularity-based ranking"
+        },
+        "result_chars": 115
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "popularity ranking"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "performance improvement"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "ML model"
+        },
+        "result_chars": 183
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-05-03_ml_model_serving.md"
+        },
+        "result_chars": 967
+      }
+    ]
+  },
+  {
+    "question_id": "q10",
+    "arm": "embedding",
+    "tool_calls": 2,
+    "tokens_from_tools": 1163,
+    "total_input_tokens": 3719,
+    "total_output_tokens": 389,
+    "total_tokens": 4108,
+    "wall_time_seconds": 9.18963885307312,
+    "answer": "Based on the information found in the memory corpus, here's the performance improvement from the ML recommendation model compared to popularity-based ranking:\n\n**Performance Improvement Results:**\n- **+12% click-through rate improvement**\n- **+8% conversion rate improvement**\n\nThese results come from an A/B test that ran for 2 weeks, where 50% of users received ML-powered recommendations and 50% received popularity-based recommendations. The ML model used a hybrid approach combining collaborative filtering and content-based recommendations, while the popularity-based ranking used precomputed hourly rankings stored in Redis.\n\nThe ML model infrastructure serves recommendations with:\n- P50 latency: 12ms\n- P99 latency: 45ms  \n- Throughput: 5,000 inferences/second per GPU\n\nThe popularity-based system serves as a fallback when the ML model service is unavailable, ensuring system reliability while the ML model provides significantly better user engagement and conversion performance.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "ML recommendation model performance improvement popularity-based ranking comparison"
+        },
+        "result_chars": 1960
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "A/B test ML recommendations popularity click-through conversion results"
+        },
+        "result_chars": 2692
+      }
+    ]
+  },
+  {
+    "question_id": "q11",
+    "arm": "grep",
+    "tool_calls": 5,
+    "tokens_from_tools": 302,
+    "total_input_tokens": 5216,
+    "total_output_tokens": 449,
+    "total_tokens": 5665,
+    "wall_time_seconds": 14.337282657623291,
+    "answer": "Based on the memory corpus, the grace period before a user's data is hard-deleted after they request account deletion is **30 days**.\n\nHere's how the process works:\n1. User requests deletion via `/api/v2/me/delete`\n2. A 30-day grace period begins (soft delete - a `deleted_at` timestamp is set)\n3. After 30 days, a hard delete job runs that permanently removes the user's data\n\nThe hard delete job is implemented as an Airflow DAG called `user_hard_delete` that runs daily at 04:00 UTC to process any accounts that have passed the 30-day grace period.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "account deletion"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "hard-delete"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "grace period"
+        },
+        "result_chars": 217
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "data deletion"
+        },
+        "result_chars": 77
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-12_gdpr_compliance.md"
+        },
+        "result_chars": 887
+      }
+    ]
+  },
+  {
+    "question_id": "q11",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 1074,
+    "total_input_tokens": 2348,
+    "total_output_tokens": 241,
+    "total_tokens": 2589,
+    "wall_time_seconds": 7.145655155181885,
+    "answer": "Based on the search results, I found the specific information about the grace period for account deletion. \n\nAccording to the GDPR compliance documentation, when a user requests account deletion:\n\n1. There is a **30-day grace period** (soft delete) where the account is marked for deletion with a `deleted_at` timestamp\n2. After the 30-day grace period expires, a hard delete job runs to permanently remove the user's data\n3. The hard delete job runs daily at 04:00 UTC as an Airflow DAG called `user_hard_delete`\n\nSo the answer is: **30 days** - users have a 30-day grace period before their data is permanently hard-deleted after requesting account deletion.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "grace period account deletion hard delete user data retention"
+        },
+        "result_chars": 4297
+      }
+    ]
+  },
+  {
+    "question_id": "q12",
+    "arm": "grep",
+    "tool_calls": 6,
+    "tokens_from_tools": 269,
+    "total_input_tokens": 6794,
+    "total_output_tokens": 481,
+    "total_tokens": 7275,
+    "wall_time_seconds": 12.201069116592407,
+    "answer": "Based on the information found in the memory corpus, the product search is running on:\n\n**Elasticsearch Version:** 8.11\n\n**Index Details:**\n- Index name: products_v3\n- Size: 12GB\n- Document count: 4.2 million documents\n\nThis information comes from a search performance investigation conducted on March 20, 2025, where the team was optimizing the product search endpoint performance.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "elasticsearch version"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "product search"
+        },
+        "result_chars": 108
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "elasticsearch"
+        },
+        "result_chars": 212
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-03-20_search_performance.md"
+        },
+        "result_chars": 648
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "index size"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "products_v3"
+        },
+        "result_chars": 78
+      }
+    ]
+  },
+  {
+    "question_id": "q12",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 865,
+    "total_input_tokens": 2116,
+    "total_output_tokens": 215,
+    "total_tokens": 2331,
+    "wall_time_seconds": 5.65769100189209,
+    "answer": "Based on the search results, I found the information about the Elasticsearch setup for product search:\n\n**Elasticsearch Version:** 8.11\n**Index:** products_v3\n**Index Size:** 12GB with 4.2M documents\n\nThis information was documented in a search performance investigation from March 20, 2025, where the team was optimizing the product search endpoint. The Elasticsearch cluster is named \"search-prod-cluster\" and runs on version 8.11, with the product search using an index called \"products_v3\" that contains 12GB of data across 4.2 million documents.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "Elasticsearch version product search index size"
+        },
+        "result_chars": 3460
+      }
+    ]
+  },
+  {
+    "question_id": "q13",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 218,
+    "total_input_tokens": 4107,
+    "total_output_tokens": 367,
+    "total_tokens": 4474,
+    "wall_time_seconds": 11.061360120773315,
+    "answer": "Based on the information in the memory corpus, the L2 Redis cache hit rate is **92%**. This data comes from measurements taken after 1 week of implementation of a two-tier caching strategy, where the L2 layer is a Redis cluster primarily used for shared state like product catalog and configuration data.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "L2 Redis cache hit rate"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "Redis cache hit rate"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "cache hit rate"
+        },
+        "result_chars": 64
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-05_caching_strategy.md"
+        },
+        "result_chars": 776
+      }
+    ]
+  },
+  {
+    "question_id": "q13",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 790,
+    "total_input_tokens": 1996,
+    "total_output_tokens": 287,
+    "total_tokens": 2283,
+    "wall_time_seconds": 5.650512218475342,
+    "answer": "Based on the search results, I found information about the L2 Redis cache hit rate. According to the caching strategy documentation from April 5, 2025:\n\nThe **L2 Redis cache hit rate is 92%**.\n\nThis measurement was taken after 1 week of operation. The L2 cache is a Redis cluster primarily used for shared state like product catalog and configuration data, with a 5-minute TTL for most keys. The Redis cluster consists of 3 nodes with 32GB each and uses the identifier `cache-prod-cluster`.\n\nFor context, the overall caching strategy includes:\n- L1 cache: 78% hit rate (in-process LRU cache)\n- L2 cache: 92% hit rate (Redis cluster)\n- Combined result: 65% reduction in database load\n\nThe cache performance is monitored through a Grafana dashboard called `cache-performance` which shows hit/miss rates per service.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "L2 Redis cache hit rate"
+        },
+        "result_chars": 3161
+      }
+    ]
+  },
+  {
+    "question_id": "q14",
+    "arm": "grep",
+    "tool_calls": 1,
+    "tokens_from_tools": 27,
+    "total_input_tokens": 1322,
+    "total_output_tokens": 140,
+    "total_tokens": 1462,
+    "wall_time_seconds": 2.8418078422546387,
+    "answer": "Based on the information found in the memory corpus, the current rollout percentage of the `new-checkout-flow` feature flag is **25%**. This feature flag is targeting users with account age greater than 30 days.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "new-checkout-flow"
+        },
+        "result_chars": 109
+      }
+    ]
+  },
+  {
+    "question_id": "q14",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 428,
+    "total_input_tokens": 1601,
+    "total_output_tokens": 171,
+    "total_tokens": 1772,
+    "wall_time_seconds": 3.5665342807769775,
+    "answer": "Based on the search results, I can see that the **new-checkout-flow** feature flag currently has a **25% rollout**. \n\nAccording to the information from the feature flag system setup (dated 2025-03-28), the flag is targeting users with account age greater than 30 days and is managed through LaunchDarkly with server-side evaluation in the API gateway.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "new-checkout-flow feature flag rollout percentage"
+        },
+        "result_chars": 1712
+      }
+    ]
+  },
+  {
+    "question_id": "q15",
+    "arm": "grep",
+    "tool_calls": 3,
+    "tokens_from_tools": 242,
+    "total_input_tokens": 3249,
+    "total_output_tokens": 416,
+    "total_tokens": 3665,
+    "wall_time_seconds": 9.04431700706482,
+    "answer": "Based on the information in the memory corpus, the nightly ETL pipeline failed for 3 consecutive nights due to a **schema change in an upstream table**. \n\n**Root Cause:**\n- The `raw_events` table had a schema change where a new column `event_metadata` was added as NOT NULL without a default value\n- This broke the INSERT operations from the Kafka consumer, causing the pipeline failures\n\n**Impact:**\n- Dashboards showed stale data for those 3 nights\n\n**Resolution:**\n1. Added a default value (empty JSON object) for the `event_metadata` column\n2. Implemented schema validation in the Kafka consumer before INSERT operations\n3. Added alerting on pipeline lag > 1 hour with PagerDuty integration to prevent future undetected failures\n\nThe pipeline runs nightly at 02:00 UTC as an Airflow DAG called `nightly_analytics_etl`.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "ETL pipeline fail"
+        },
+        "result_chars": 134
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "pipeline failure"
+        },
+        "result_chars": 83
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-01_data_pipeline_failure.md"
+        },
+        "result_chars": 756
+      }
+    ]
+  },
+  {
+    "question_id": "q15",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 392,
+    "total_input_tokens": 1560,
+    "total_output_tokens": 314,
+    "total_tokens": 1874,
+    "wall_time_seconds": 5.785102128982544,
+    "answer": "Based on the search results, I found information about the nightly ETL pipeline failure. Here's what caused the 3-night failure:\n\n**Root Cause:** An upstream table called `raw_events` had a schema change where a new column `event_metadata` was added as NOT NULL without a default value. This broke the INSERT operations from the Kafka consumer, causing the nightly ETL pipeline to fail for 3 consecutive nights.\n\n**Impact:** The failure caused dashboards to show stale data since the ETL pipeline couldn't process new data.\n\n**Fix Applied:**\n1. Modified the table schema by adding a default value for the `event_metadata` column (set to empty JSON object)\n2. Added schema validation in the Kafka consumer before INSERT operations\n3. Implemented alerting for pipeline lag greater than 1 hour with PagerDuty integration\n\nThe affected pipeline was the Airflow DAG `nightly_analytics_etl` that runs at 02:00 UTC, processing data from the Kafka topic `raw-events-prod`.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "nightly ETL pipeline fail failure 3 nights"
+        },
+        "result_chars": 1570
+      }
+    ]
+  },
+  {
+    "question_id": "q16",
+    "arm": "grep",
+    "tool_calls": 6,
+    "tokens_from_tools": 519,
+    "total_input_tokens": 7101,
+    "total_output_tokens": 670,
+    "total_tokens": 7771,
+    "wall_time_seconds": 17.005223035812378,
+    "answer": "Based on the information found in the memory corpus, here's what I can tell you about Kafka topic naming conventions:\n\n## Kafka Topic Naming Convention\n\nAccording to the documentation, the naming convention for Kafka topics follows this pattern:\n\n**`{domain}.{entity}.{event}`**\n\n**Example:** `payments.order.completed`\n\n**Additional naming patterns:**\n- **Dead letter queues:** `{topic}.dlq` \n  - Example: If the main topic is `payments.order.completed`, the dead letter queue would be `payments.order.completed.dlq`\n\n**Consumer group naming:**\n- Consumer groups are named: `{consuming-service}-{purpose}`\n\n**Other examples found:**\n- `raw-events-prod` (appears to be a more general data ingestion topic)\n\nThe naming convention uses dot notation to separate the domain (business area), entity (the object being acted upon), and event (the specific action that occurred). This hierarchical structure helps organize topics logically and makes it easier to understand what each topic contains.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "Kafka topic naming"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "Kafka topic"
+        },
+        "result_chars": 90
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "naming convention"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "topic"
+        },
+        "result_chars": 315
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-14_microservice_communication.md"
+        },
+        "result_chars": 890
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-01_data_pipeline_failure.md"
+        },
+        "result_chars": 756
+      }
+    ]
+  },
+  {
+    "question_id": "q16",
+    "arm": "embedding",
+    "tool_calls": 2,
+    "tokens_from_tools": 1111,
+    "total_input_tokens": 3867,
+    "total_output_tokens": 368,
+    "total_tokens": 4235,
+    "wall_time_seconds": 10.053393840789795,
+    "answer": "Based on the information found in the memory corpus, here's the Kafka topic naming convention:\n\n## Kafka Topic Naming Convention\n\nThe naming convention follows this pattern:\n**`{domain}.{entity}.{event}`**\n\n### Example:\n- `payments.order.completed` - represents a completed order event in the payments domain\n\n### Related Naming Patterns:\n- **Consumer groups**: `{consuming-service}-{purpose}`\n- **Dead letter queues**: `{topic}.dlq` (with 7-day retention)\n\n### Additional Context:\n- Topics are used for event-driven communication across domains/services\n- One example shows a topic named `raw-events-prod` (which appears to be for raw analytics data)\n- This naming convention supports the microservice architecture where services communicate asynchronously through Kafka\n\nThe pattern helps organize topics by business domain, the specific entity being acted upon, and the type of event that occurred, making it easier to understand the purpose and scope of each topic.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "Kafka topic naming convention rules guidelines"
+        },
+        "result_chars": 2695
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "Kafka topics naming domain entity event pattern"
+        },
+        "result_chars": 1755
+      }
+    ]
+  },
+  {
+    "question_id": "q17",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 290,
+    "total_input_tokens": 4306,
+    "total_output_tokens": 434,
+    "total_tokens": 4740,
+    "wall_time_seconds": 17.79629898071289,
+    "answer": "Based on the information in the corpus, here are the Lighthouse performance scores before and after the frontend optimization:\n\n**Before optimization:**\n- Lighthouse Performance score: 42\n- Largest Contentful Paint (LCP): 4.8s\n- First Input Delay (FID): 180ms\n\n**After optimization:**\n- Lighthouse Performance score: 91\n- Largest Contentful Paint (LCP): 1.2s\n- First Input Delay (FID): 12ms\n\nThe optimization resulted in a significant improvement, with the performance score increasing from 42 to 91 (an improvement of 49 points). The key optimizations included replacing heavy libraries, implementing code splitting, optimizing images, and adding preconnect hints for external resources.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "Lighthouse performance"
+        },
+        "result_chars": 126
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "frontend optimization"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "performance score"
+        },
+        "result_chars": 126
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-04-16_frontend_performance.md"
+        },
+        "result_chars": 896
+      }
+    ]
+  },
+  {
+    "question_id": "q17",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 964,
+    "total_input_tokens": 2259,
+    "total_output_tokens": 341,
+    "total_tokens": 2600,
+    "wall_time_seconds": 8.083056211471558,
+    "answer": "Based on the search results, I found information about Lighthouse performance scores from a frontend performance audit. Here are the scores before and after the optimization:\n\n**Before Frontend Optimization:**\n- Performance: 42\n- Accessibility: 78\n- Best Practices: 85\n\n**After Frontend Optimization:**\n- Performance: 91\n- Accessibility: (not mentioned, likely maintained at 78)\n- Best Practices: (not mentioned, likely maintained at 85)\n\n**Key Performance Improvements:**\n- **Largest Contentful Paint (LCP):** Improved from 4.8s to 1.2s\n- **First Input Delay (FID):** Improved from 180ms to 12ms\n- **Bundle size:** Reduced from 2.4MB to 890KB (initially), with initial bundle further reduced to 240KB through code splitting\n\nThe optimization involved replacing heavy libraries (moment.js with dayjs), implementing tree shaking for lodash, adding route-based code splitting, optimizing images to WebP format, and adding preconnect hints for external resources.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "Lighthouse performance scores before after frontend optimization",
+          "top_k": 5
+        },
+        "result_chars": 3856
+      }
+    ]
+  },
+  {
+    "question_id": "q18",
+    "arm": "grep",
+    "tool_calls": 6,
+    "tokens_from_tools": 377,
+    "total_input_tokens": 6868,
+    "total_output_tokens": 681,
+    "total_tokens": 7549,
+    "wall_time_seconds": 16.439604997634888,
+    "answer": "Based on the information found in the memory corpus, here are the queue priority levels for background jobs and their processing time targets:\n\n## Queue Priority Levels and Processing Time Targets\n\nThe system uses **Celery with Redis** as the broker for background job processing, with three priority levels:\n\n1. **`critical`** - Processing target: **within 1 second**\n   - Used for: payment webhooks, authentication events\n   - These are the highest priority jobs that need immediate processing\n\n2. **`default`** - Processing target: **within 30 seconds**\n   - Used for: emails, notifications, analytics events\n   - Standard priority for most common background tasks\n\n3. **`bulk`** - Processing target: **within 5 minutes**\n   - Used for: reports, exports, batch operations\n   - Lower priority for resource-intensive or non-urgent tasks\n\n## Monitoring and Alerting\n- Alerts are triggered if the `critical` queue depth exceeds 100 jobs for more than 30 seconds\n- Alerts are triggered if the `default` queue depth exceeds 10,000 jobs\n- The system uses 8 workers per pod with a prefork pool for concurrency\n\nThe processing targets are designed to ensure that critical operations (like payments) are handled immediately, while bulk operations can be processed with more relaxed timing requirements.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "queue priority"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "priority level"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "background job"
+        },
+        "result_chars": 160
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-05-04_queue_processing.md"
+        },
+        "result_chars": 985
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "processing time"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "processed within"
+        },
+        "result_chars": 316
+      }
+    ]
+  },
+  {
+    "question_id": "q18",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 468,
+    "total_input_tokens": 1643,
+    "total_output_tokens": 356,
+    "total_tokens": 1999,
+    "wall_time_seconds": 8.172805070877075,
+    "answer": "Based on the search results, I can provide you with the queue priority levels for background jobs and their processing time targets:\n\n## Queue Priority Levels and Processing Time Targets\n\nThe system uses three queue priority levels:\n\n1. **`critical`** - Highest priority\n   - Used for: payment webhooks, auth events\n   - **Processing time target: within 1 second**\n\n2. **`default`** - Standard priority  \n   - Used for: emails, notifications, analytics events\n   - **Processing time target: within 30 seconds**\n\n3. **`bulk`** - Lowest priority\n   - Used for: reports, exports, batch operations\n   - **Processing time target: within 5 minutes**\n\n## Additional Details\n\n- The system uses Celery with Redis as the broker\n- Concurrency is set to 8 workers per pod using a prefork pool\n- Monitoring includes alerts if the critical queue depth exceeds 100 jobs for more than 30 seconds\n- Failed jobs after 3 retries are moved to dead letter queues (DLQ) for manual review\n\nThis prioritization ensures that critical operations like payments and authentication are processed immediately, while bulk operations that can tolerate longer delays are processed with lower priority.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "queue priority levels background jobs processing time targets"
+        },
+        "result_chars": 1872
+      }
+    ]
+  },
+  {
+    "question_id": "q19",
+    "arm": "grep",
+    "tool_calls": 3,
+    "tokens_from_tools": 442,
+    "total_input_tokens": 3748,
+    "total_output_tokens": 483,
+    "total_tokens": 4231,
+    "wall_time_seconds": 9.02175498008728,
+    "answer": "Based on the information found in the memory corpus, here are the OAuth providers configured and the account linking policy:\n\n## Configured OAuth Providers\n\nThree OAuth providers are configured:\n\n1. **Google**\n   - Client ID: `812345678-abc.apps.googleusercontent.com`\n   - Scopes: openid, email, profile\n\n2. **GitHub** \n   - Client ID: `gh-prod-abc123`\n   - Scopes: read:user, user:email\n\n3. **Apple**\n   - Service ID: `com.example.app.auth`\n   - Using Sign In with Apple JS\n\nAll providers use callback URLs with the format: `https://auth.example.com/oauth/{provider}/callback`\n\n## Account Linking Policy\n\nThe account linking policy is **secure manual linking**:\n\n- **If email matches existing account**: The user is prompted to link the accounts manually\n- **No automatic linking**: Auto-linking is disabled for security reasons\n- **New OAuth accounts**: Skip email verification since the OAuth provider has already verified the email\n- **Rate limiting**: OAuth endpoints are rate-limited to 10 requests/minute per IP to prevent brute force attacks\n\nThe configuration stores client IDs in `auth/oauth_providers.yaml` while secrets are securely stored in Vault.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "oauth"
+        },
+        "result_chars": 635
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "account linking"
+        },
+        "result_chars": 142
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-05-03_oauth_provider_setup.md"
+        },
+        "result_chars": 998
+      }
+    ]
+  },
+  {
+    "question_id": "q19",
+    "arm": "embedding",
+    "tool_calls": 3,
+    "tokens_from_tools": 1641,
+    "total_input_tokens": 6216,
+    "total_output_tokens": 529,
+    "total_tokens": 6745,
+    "wall_time_seconds": 12.311237096786499,
+    "answer": "Based on the search results, I can provide you with information about the OAuth providers and account linking policy:\n\n## Configured OAuth Providers\n\nThe system has three OAuth providers configured:\n\n1. **Google**\n   - Client ID: `812345678-abc.apps.googleusercontent.com`\n   - Scopes: `openid`, `email`, `profile`\n\n2. **GitHub**\n   - Client ID: `gh-prod-abc123`\n   - Scopes: `read:user`, `user:email`\n\n3. **Apple**\n   - Service ID: `com.example.app.auth`\n   - Using Sign In with Apple JS\n\n## Account Linking Policy\n\nThe account linking policy follows these security guidelines:\n\n- **Manual linking required**: If an email matches an existing account, the user is prompted to link accounts manually\n- **No automatic linking**: Auto-linking is disabled for security reasons\n- **Email verification**: New accounts created via OAuth skip email verification since the OAuth provider has already verified the email\n\n## Additional Configuration Details\n\n- **Callback URLs**: `https://auth.example.com/oauth/{provider}/callback`\n- **Configuration storage**: Client IDs are stored in `auth/oauth_providers.yaml`, while secrets are stored securely in HashiCorp Vault\n- **Rate limiting**: OAuth endpoints have a rate limit of 10 requests per minute per IP to prevent brute force attacks\n- **Authentication flow**: Standard OAuth flow ending with the system issuing its own JWT (same as password login)",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "OAuth providers configured authentication"
+        },
+        "result_chars": 1889
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "account linking policy email OAuth security"
+        },
+        "result_chars": 2871
+      },
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "OAuth configuration providers Google GitHub Apple"
+        },
+        "result_chars": 1809
+      }
+    ]
+  },
+  {
+    "question_id": "q20",
+    "arm": "grep",
+    "tool_calls": 4,
+    "tokens_from_tools": 313,
+    "total_input_tokens": 4309,
+    "total_output_tokens": 438,
+    "total_tokens": 4747,
+    "wall_time_seconds": 8.890544891357422,
+    "answer": "Based on the information found in the memory corpus, the HPA scale-up threshold for production Kubernetes pods is:\n\n**CPU > 70% average for 2 minutes**\n\nThis means that when the average CPU utilization across pods exceeds 70% for a sustained period of 2 minutes, the Horizontal Pod Autoscaler will trigger a scale-up event. The configuration also includes:\n\n- Scale down threshold: CPU < 30% for 5 minutes\n- Minimum replicas: 2 in production\n- Maximum replicas: 10 in production\n\nThis threshold appears to be standardized across all production services following resource tuning done after OOM incidents in April.",
+    "tool_call_log": [
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "HPA scale-up threshold"
+        },
+        "result_chars": 17
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "HPA"
+        },
+        "result_chars": 84
+      },
+      {
+        "tool": "grep_corpus",
+        "input": {
+          "query": "Horizontal Pod Autoscaler"
+        },
+        "result_chars": 84
+      },
+      {
+        "tool": "read_file",
+        "input": {
+          "filename": "2025-05-05_kubernetes_resource_limits.md"
+        },
+        "result_chars": 1071
+      }
+    ]
+  },
+  {
+    "question_id": "q20",
+    "arm": "embedding",
+    "tool_calls": 1,
+    "tokens_from_tools": 495,
+    "total_input_tokens": 1769,
+    "total_output_tokens": 250,
+    "total_tokens": 2019,
+    "wall_time_seconds": 5.384534120559692,
+    "answer": "Based on the search results, I found the HPA scale-up threshold for production Kubernetes pods in your infrastructure:\n\n**HPA Scale-up Threshold: CPU > 70% average for 2 minutes**\n\nAdditional HPA configuration details for production:\n- **Scale-down threshold**: CPU < 30% for 5 minutes\n- **Min replicas**: 2 (production)\n- **Max replicas**: 10 (production)\n\nThis configuration appears to be standardized across all production services after the resource tuning session following OOM incidents in April 2025. The 70% CPU threshold provides a reasonable buffer for handling traffic spikes while avoiding unnecessary pod creation from brief usage spikes.",
+    "tool_call_log": [
+      {
+        "tool": "semantic_search",
+        "input": {
+          "query": "HPA scale-up threshold production Kubernetes pods"
+        },
+        "result_chars": 1982
+      }
+    ]
+  }
+]
