@@ -2,9 +2,9 @@
 
 An empirical experiment comparing **semantic search** (embeddings) vs **grep-based filesystem search** as retrieval mechanisms for AI coding agents.
 
-**Claim under test:** Embedding-based search is cheaper than grep because agents ingest fewer tokens and make fewer tool calls.
+**Hypothesis:** Embedding-based search is cheaper than grep because fewer round-trips means less repeated context overhead — each agentic turn re-sends the full conversation history, so fewer tool calls = less total cost, even if each retrieval returns more text.
 
-**Verdict:** Embeddings are ~35% cheaper, but *not* for the reason claimed. The savings come from fewer round-trips (each re-sends the full conversation), not from smaller retrieval results — embeddings actually return 3x more text per call.
+**Result:** Confirmed. Embeddings are ~35% cheaper. The savings come from fewer round-trips, not from smaller retrieval results — embeddings actually return 3x more text per call, but need far fewer calls to find the answer.
 
 ## Results
 

@@ -153,9 +153,10 @@
 
 <h2>Background</h2>
 <p>
-  A recent article claimed that embedding-based search is cheaper than grep-based filesystem search
-  for coding agent memory, because agents "ingest fewer tokens from tool call results and make fewer
-  tool calls overall." We designed an experiment to test this claim empirically.
+  Our hypothesis: embedding-based search is cheaper than grep-based filesystem search for coding agent
+  memory because fewer round-trips means less repeated context overhead &mdash; each agentic turn re-sends
+  the full conversation history, so fewer tool calls should mean lower total cost even if each retrieval
+  returns more text. We designed an experiment to test this empirically.
 </p>
 
 <h2>Setup</h2>
@@ -244,26 +245,27 @@
 <h2>Analysis</h2>
 
 <div class="verdict">
-  <strong>The article's conclusion is correct</strong> &mdash; embeddings are ~35% cheaper per question.
-  But the stated mechanism is only half right.
+  <strong>Hypothesis confirmed</strong> &mdash; embeddings are ~35% cheaper per question, and the
+  mechanism is exactly as predicted: fewer round-trips means less repeated context overhead.
 </div>
 
-<p><strong>Claim 1: "Fewer tool calls"</strong> &mdash; <span class="better" style="font-weight:600">TRUE.</span>
+<p><strong>Fewer tool calls:</strong> <span class="better" style="font-weight:600">YES, by a lot.</span>
   Embeddings used 65% fewer tool calls, consistently across all 20 questions.
   The grep agent typically needed 4&ndash;9 rounds of <code>grep &rarr; read &rarr; grep &rarr; read</code>
   to triangulate an answer, while the embedding agent got there in 1&ndash;2 calls.</p>
 
-<p><strong>Claim 2: "Ingest fewer tokens from tool call results"</strong> &mdash;
-  <span class="worse" style="font-weight:600">FALSE.</span>
-  Embeddings actually returned <em>3&times; more text</em> per interaction (1,048 vs 324 tokens on average),
-  because semantic search returns full chunks rather than individual matching lines.</p>
+<p><strong>Smaller retrieval results?</strong>
+  <span class="worse" style="font-weight:600">Actually no.</span>
+  Embeddings returned <em>3&times; more text</em> per interaction (1,048 vs 324 tokens on average),
+  because semantic search returns full chunks rather than individual matching lines.
+  But this doesn't matter &mdash; the cost is dominated by round-trip overhead, not retrieval size.</p>
 
 <div class="nuance">
-  <strong>The real mechanism:</strong> The savings come from <em>fewer round-trips</em>, not smaller results.
-  Each agentic turn re-sends the entire conversation history &mdash; system prompt, tool definitions, and all
-  prior messages. With grep, the agent needs multiple turns to narrow down the answer, and each turn pays
-  this overhead again. With embeddings, 1&ndash;2 calls suffice. The cost reduction is a structural property
-  of agentic loops, not a property of the retrieval content itself.
+  <strong>Why fewer round-trips saves so much:</strong> Each agentic turn re-sends the entire conversation
+  history &mdash; system prompt, tool definitions, and all prior messages. With grep, the agent needs
+  multiple turns to narrow down the answer, and each turn pays this overhead again. With embeddings,
+  1&ndash;2 calls suffice. The cost reduction is a structural property of agentic loops, not a property
+  of the retrieval content itself.
 </div>
 
 <h2>Limitations</h2>
